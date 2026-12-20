@@ -2,6 +2,7 @@ const std = @import("std");
 const Io = std.Io;
 
 pub const rules = @import("rules/_list.zig");
+pub const utils = @import("utils.zig");
 
 var io: Io = undefined;
 pub var allocator: std.mem.Allocator = undefined;
@@ -16,29 +17,32 @@ const usage =
 	\\
 ;
 
-pub const ErrorLocation = struct {
-	start: usize,
-	end: usize,
+pub const ErrorLocation = union(enum) {
+	loc: struct {
+		start: usize,
+		end: usize,
+	},
+	file: void,
 
 	pub fn fromSpan(span: std.zig.Ast.Span) ErrorLocation {
-		return .{
+		return .{.loc = .{
 			.start = span.start,
 			.end = span.end,
-		};
+		}};
 	}
 
 	pub fn single(charIndex: usize) ErrorLocation {
-		return .{
+		return .{.loc = .{
 			.start = charIndex,
 			.end = charIndex,
-		};
+		}};
 	}
 
 	pub fn range(startIndex: usize, len: usize) ErrorLocation {
-		return .{
+		return .{.loc = .{
 			.start = startIndex,
 			.end = startIndex + len,
-		};
+		}};
 	}
 };
 
@@ -101,7 +105,15 @@ pub const Context = struct { // MARK: Context
 		return .{.start = lineStart, .end = lineEnd, .number = lineNumber};
 	}
 
-	pub fn printError(self: Context, msg: []const u8, loc: ErrorLocation) void {
+	pub fn printError(self: Context, msg: []const u8, source: ErrorLocation) void {
+		const loc = switch (source) {
+			.loc => source.loc,
+			.file => {
+				std.log.err("{s}: {s}", .{self.filePath, msg});
+				return;
+			},
+		};
+
 		const line = getLineData(self.data, loc.start);
 		const endLine = getLineData(self.data, loc.end);
 		var actualLoc = loc;
@@ -137,7 +149,14 @@ pub const Context = struct { // MARK: Context
 		std.log.err("{s}:{}:{}-{}: {s}\n{s}\n{s}", .{self.filePath, line.number, actualLoc.start - line.start + 1, actualLoc.end - line.start + 1, msg, self.data[line.start..line.end], startLineChars.items});
 	}
 
-	pub fn printInfo(self: Context, msg: []const u8, loc: ErrorLocation) void {
+	pub fn printInfo(self: Context, msg: []const u8, source: ErrorLocation) void {
+		const loc = switch (source) {
+			.loc => source.loc,
+			.file => {
+				std.log.info("{s}: {s}", .{self.filePath, msg});
+				return;
+			},
+		};
 		const line = getLineData(self.data, loc.start);
 		const endLine = getLineData(self.data, loc.end);
 		var actualLoc = loc;
