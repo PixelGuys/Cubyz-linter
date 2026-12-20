@@ -3,8 +3,6 @@ const std = @import("std");
 const main = @import("main");
 const utils = main.utils;
 
-const snakecaseError = "Structs without fields are namespaces and their name should be in snake_case";
-
 pub fn check(ctx: main.Context) void {
 	const ast = ctx.ast orelse return;
 
@@ -35,7 +33,7 @@ pub fn check(ctx: main.Context) void {
 		if (foundMember) {
 			utils.checkPascalCase(ctx, name, nameSpan);
 		} else {
-			utils.checkSnakeCase(ctx, name, nameSpan, snakecaseError);
+			utils.checkSnakeCase(ctx, name, nameSpan, "Structs without fields are namespaces and their name should be in snake_case");
 		}
 	}
 }
