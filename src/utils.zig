@@ -44,7 +44,7 @@ pub fn checkPascalCase(ctx: main.Context, name: []const u8, span: ?std.zig.Ast.S
 	}
 }
 
-pub fn hasMembers(ast: std.zig.Ast, name: []const u8, members: []const std.zig.Ast.Node.Index) bool {
+pub fn hasFields(ast: std.zig.Ast, name: []const u8, members: []const std.zig.Ast.Node.Index) bool {
 	for (members) |index| {
 		const tag = ast.nodeTag(index);
 		if (tag == .container_field_init or tag == .container_field_align) {
