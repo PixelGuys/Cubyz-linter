@@ -4,8 +4,8 @@ const main = @import("main");
 const utils = main.utils;
 
 pub fn check(ctx: main.Context) void {
-	const lastSep = std.mem.lastIndexOfScalar(u8, ctx.filePath, std.Io.Dir.path.sep) orelse 0;
-	const fileName = ctx.filePath[lastSep + 1 ..];
+	const lastSep = if (std.mem.lastIndexOfScalar(u8, ctx.filePath, std.Io.Dir.path.sep)) |sep| sep + 1 else 0;
+	const fileName = ctx.filePath[lastSep..];
 
 	if (std.mem.endsWith(u8, fileName, ".zig") and ctx.ast != null) {
 		const ast = ctx.ast.?;
