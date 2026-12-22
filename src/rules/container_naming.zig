@@ -29,7 +29,7 @@ pub fn check(ctx: main.Context) void {
 			continue;
 		}
 
-		const foundMember = utils.hasMembers(ast, name, container.ast.members);
+		const foundMember = utils.hasFields(ast, name, container.ast.members);
 		if (foundMember) {
 			utils.checkPascalCase(ctx, name, nameSpan);
 		} else {
