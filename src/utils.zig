@@ -9,8 +9,6 @@ pub fn checkSnakeCase(ctx: main.Context, name: []const u8, span: ?std.zig.Ast.Sp
 		return;
 	}
 
-	if (std.mem.eql(u8, name, "_list")) return; // needed for file name: _list.zig
-
 	if (!std.ascii.isLower(name[0])) {
 		ctx.printError(errorMessage, errorLocation);
 		return;
