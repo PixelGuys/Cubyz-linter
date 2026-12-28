@@ -29,8 +29,7 @@ pub fn check(ctx: main.Context) void {
 			continue;
 		}
 
-		const foundMember = utils.hasFields(ast, name, container.ast.members);
-		if (foundMember) {
+		if (utils.hasFields(ast, name, container.ast.members)) {
 			utils.checkPascalCase(ctx, name, nameSpan);
 		} else {
 			utils.checkSnakeCase(ctx, name, nameSpan, "Structs without fields are namespaces and their name should be in snake_case");

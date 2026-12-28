@@ -13,8 +13,7 @@ pub fn check(ctx: main.Context) void {
 	if (std.mem.endsWith(u8, fileName, ".zig") and ctx.ast != null) {
 		const ast = ctx.ast.?;
 		const structName = fileName[0..(fileName.len - ".zig".len)];
-		const foundMember = utils.hasFields(ast, structName, ast.rootDecls());
-		if (foundMember) {
+		if (utils.hasFields(ast, structName, ast.rootDecls())) {
 			utils.checkPascalCase(ctx, structName, null);
 		} else {
 			utils.checkSnakeCase(ctx, structName, null, "This file name should be snake_case");
