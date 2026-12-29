@@ -106,6 +106,7 @@ pub const Context = struct { // MARK: Context
 	}
 
 	pub fn printError(self: Context, msg: []const u8, source: ErrorLocation) void {
+		failed = true;
 		const loc = switch (source) {
 			.loc => source.loc,
 			.file => {
@@ -143,8 +144,6 @@ pub const Context = struct { // MARK: Context
 				}
 			}
 		}
-
-		failed = true;
 
 		std.log.err("{s}:{}:{}-{}: {s}\n{s}\n{s}", .{self.filePath, line.number, actualLoc.start - line.start + 1, actualLoc.end - line.start + 1, msg, self.data[line.start..line.end], startLineChars.items});
 	}
