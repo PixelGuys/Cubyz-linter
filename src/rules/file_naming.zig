@@ -19,6 +19,7 @@ pub fn check(ctx: main.Context) void {
 			utils.checkSnakeCase(ctx, structName, null, "This file name should be snake_case");
 		}
 	} else {
-		utils.checkSnakeCase(ctx, fileName, null, "This file name should be snake_case");
+		const lastDot = if (std.mem.lastIndexOfScalar(u8, fileName, '.')) |dot| dot else fileName.len;
+		utils.checkSnakeCase(ctx, fileName[0..lastDot], null, "This file name should be snake_case");
 	}
 }
